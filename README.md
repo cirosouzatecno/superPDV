@@ -1,46 +1,62 @@
-# SuperPDV
+# SuperPDV Backend
 
-Base Laravel para um sistema de PDV de supermercado com foco em operacao offline-first, baixa automatica de estoque e sincronizacao em tempo real entre terminais e retaguarda.
+Backend Laravel para o sistema de PDV de supermercado com foco em operacao offline, sincronizacao quase em tempo real e suporte a multiplos terminais.
 
 ## Stack
 
-- Laravel 12 com PHP 8.3
+- Laravel 12
+- PHP 8.3 (via Docker)
 - MySQL 8.4
-- Redis para filas e cache
-- Docker Compose para ambiente local
-- Vite para frontend SPA
+- Redis 7
+- Nginx
 
-## Arquivos de referencia do dominio
+## Estrutura ja preparada
 
-- Documento tecnico: [docs/escopo-tecnico-pdv.md](docs/escopo-tecnico-pdv.md)
-- Blueprint de rotas: [routes/pdv-reference.php](routes/pdv-reference.php)
-- Rotas API registradas: [routes/api.php](routes/api.php)
+- `docs/escopo-tecnico-pdv.md`: escopo tecnico completo
+- `database/migrations/*`: modelagem inicial de acesso, catalogo, vendas, estoque, fiscal e integracoes
+- `routes/api.php`: mapa inicial das rotas criticas do PDV
+- `docker-compose.yml`: ambiente local completo para desenvolvimento
 
-## Subir ambiente local
+## Subindo o ambiente
 
-1. Copie .env.example para .env se necessario.
-2. Suba os containers com docker compose up -d --build.
-3. Gere a chave da aplicacao com docker compose exec app php artisan key:generate.
-4. Rode as migrations com docker compose exec app php artisan migrate.
+1. Build e start:
 
-Aplicacao HTTP: http://localhost:8000
+```bash
+docker compose up -d --build
+```
 
-Vite dev server: http://localhost:5173
+2. Instalar dependencias (se necessario):
 
-MySQL host local: 127.0.0.1 porta 3307
+```bash
+docker compose exec app composer install
+```
+
+3. Gerar chave e aplicar migrations:
+
+```bash
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
+
+4. Validar rotas da API:
+
+```bash
+docker compose exec app php artisan route:list --path=api/v1
+```
+
+Aplicacao disponivel em `http://localhost:8080`.
 
 ## Servicos Docker
 
-- app: PHP-FPM para Laravel
-- nginx: servidor HTTP
-- mysql: banco transacional
-- redis: cache, fila e pub/sub
-- queue: worker de jobs assíncronos
-- scheduler: agendador do Laravel
-- vite: dev server do frontend
+- `app`: PHP-FPM da aplicacao
+- `nginx`: entrada HTTP
+- `mysql`: banco principal
+- `redis`: cache, filas e pub/sub
+- `queue`: processamento assíncrono
+- `scheduler`: execucao do scheduler
 
-## Rotas basicas disponiveis
+## Observacoes
 
-- GET /up
-- GET /api/v1/health/pos
-- GET /api/v1/blueprint/routes
+- O arquivo `.env` ja esta configurado para os hosts internos do Docker (`mysql` e `redis`).
+- As rotas em `routes/api.php` foram mapeadas com resposta `501` ate a implementacao dos controllers.
+- A migration de acesso foi ajustada para estender a tabela `users` padrao do Laravel, evitando conflito com a migration base.

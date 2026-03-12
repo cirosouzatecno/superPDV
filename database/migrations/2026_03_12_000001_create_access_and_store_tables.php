@@ -33,6 +33,13 @@ return new class extends Migration
             $table->unique(['store_id', 'code']);
         });
 
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('username', 60)->nullable()->unique()->after('name');
+            $table->string('pin', 10)->nullable()->after('password');
+            $table->boolean('is_active')->default(true)->after('pin');
+            $table->timestamp('last_login_at')->nullable()->after('is_active');
+        });
+
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('slug', 60)->unique();
@@ -71,6 +78,11 @@ return new class extends Migration
         Schema::dropIfExists('permission_role');
         Schema::dropIfExists('permissions');
         Schema::dropIfExists('roles');
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn(['username', 'pin', 'is_active', 'last_login_at']);
+        });
+
         Schema::dropIfExists('terminals');
         Schema::dropIfExists('stores');
     }
