@@ -46,6 +46,12 @@ return [
             'throw' => false,
             'report' => false,
         ],
+        'fiscal' => [
+            'driver' => 'local',
+            'root' => storage_path('app/fiscal'),
+            'throw' => false,
+            'report' => false,
+        ],
 
         's3' => [
             'driver' => 's3',

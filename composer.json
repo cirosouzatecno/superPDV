@@ -15,7 +15,7 @@
         "laravel/sanctum": "^3.3",
         "laravel/tinker": "^2.8",
         "mike42/escpos-php": "^3.0",
-        "nfephp-org/sped-da": "^5.0",
+        "nfephp-org/sped-da": "^1.1",
         "nfephp-org/sped-nfe": "^5.0"
     },
     "require-dev": {

@@ -87,6 +87,18 @@ return [
                 'action' => 'PixPaymentController@store',
                 'purpose' => 'Gerar cobranca PIX e acompanhar liquidacao.',
             ],
+            [
+                'method' => 'POST',
+                'uri' => '/pos/sales/{sale}/payments/tef',
+                'action' => 'TefPaymentController@store',
+                'purpose' => 'Autorizar transacao TEF/acquirente.',
+            ],
+            [
+                'method' => 'POST',
+                'uri' => '/pos/sales/{sale}/returns',
+                'action' => 'SaleReturnController@store',
+                'purpose' => 'Registrar devolucao parcial ou total.',
+            ],
         ],
         'stock' => [
             [

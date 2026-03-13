@@ -1,0 +1,57 @@
+﻿@baseUrl = http://localhost:8080/api/v1
+@token = {{TOKEN}}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "operador@superpdv.local",
+  "password": "senha123"
+}
+
+### Criar venda
+POST {{baseUrl}}/pos/sales
+Authorization: Bearer {{token}}
+Idempotency-Key: demo-sale-1
+X-Terminal-UUID: 00000000-0000-0000-0000-000000000001
+X-Store-ID: 1
+X-Terminal-ID: 1
+Content-Type: application/json
+
+{
+  "store_id": 1,
+  "terminal_id": 1,
+  "cash_register_session_id": 1,
+  "operator_id": 1,
+  "subtotal_cents": 1000,
+  "total_cents": 1000,
+  "total_items": 1
+}
+
+### Finalizar venda
+POST {{baseUrl}}/pos/sales/1/finalize
+Authorization: Bearer {{token}}
+X-Terminal-UUID: 00000000-0000-0000-0000-000000000001
+X-Store-ID: 1
+X-Terminal-ID: 1
+Content-Type: application/json
+
+{
+  "total_cents": 1000,
+  "payments": [
+    {"method": "cash", "amount_cents": 1000}
+  ],
+  "items": [
+    {"product_id": 1, "quantity": 1}
+  ]
+}
+
+### Emitir NFC-e
+POST {{baseUrl}}/fiscal/nfce/issue/1
+Authorization: Bearer {{token}}
+X-Terminal-UUID: 00000000-0000-0000-0000-000000000001
+X-Store-ID: 1
+Content-Type: application/json
+
+{}
